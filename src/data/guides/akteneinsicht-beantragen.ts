@@ -42,7 +42,7 @@ const guide: GuideConfig = {
         },
         {
           term: '§ 25 SGB X',
-          text: 'Alle Sozialverfahren: Jobcenter, Agentur für Arbeit, Deutsche Rentenversicherung, Kranken- und Pflegekassen, Unfallversicherung, Versorgungsämter. Absatz 1 ist mit § 29 VwVfG wortgleich, die weiteren Absätze sind es nicht — dazu unten mehr.',
+          text: 'Alle Sozialverfahren: Jobcenter, Agentur für Arbeit, Deutsche Rentenversicherung, Kranken- und Pflegekassen, Unfallversicherung, Versorgungsämter. Die ersten beiden Sätze stimmen mit § 29 Abs. 1 VwVfG überein, der dritte Satz zur Vertretung fehlt im SGB X — dazu unten mehr.',
         },
         {
           term: 'Abgabenordnung',
@@ -92,7 +92,7 @@ const guide: GuideConfig = {
     {
       ref: '§ 25 SGB X',
       url: 'https://www.gesetze-im-internet.de/sgb_10/__25.html',
-      note: 'Für Sozialverfahren – Jobcenter, Rentenversicherung, Kranken- und Pflegekasse – tritt § 25 SGB X an die Stelle des § 29 VwVfG; Absatz 1 ist wortgleich. Enthält die Akte Angaben über gesundheitliche Verhältnisse, kann die Behörde den Inhalt stattdessen durch einen Arzt vermitteln lassen (Abs. 2), ohne dass der Anspruch aus Absatz 1 dadurch beschränkt wird. Die Einsicht erfolgt bei der aktenführenden Behörde (Abs. 4); Beteiligte dürfen Abschriften selbst fertigen oder Ablichtungen erhalten (Abs. 5).',
+      note: 'Für Sozialverfahren – Jobcenter, Rentenversicherung, Kranken- und Pflegekasse – tritt § 25 SGB X an die Stelle des § 29 VwVfG; Die ersten beiden Sätze des Absatzes 1 sind wortgleich. Enthält die Akte Angaben über gesundheitliche Verhältnisse, kann die Behörde den Inhalt stattdessen durch einen Arzt vermitteln lassen (Abs. 2), ohne dass der Anspruch aus Absatz 1 dadurch beschränkt wird. Die Einsicht erfolgt bei der aktenführenden Behörde (Abs. 4); Beteiligte dürfen Abschriften selbst fertigen oder Ablichtungen erhalten (Abs. 5).',
     },
     {
       ref: '§ 70 VwGO',

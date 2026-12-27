@@ -37,8 +37,15 @@ export interface SampleLetter {
   emptyOptionalIds: string[];
 }
 
+export function recipientFor(config: GeneratorConfig, social = false) {
+  if (config.category !== 'behoerden') return FRAME;
+  return { ...FRAME, empfaengerName: config.slug === 'akteneinsicht-behoerde'
+    ? (social ? 'Jobcenter Musterstadt' : 'Bundesamt für Musterprojekte') : 'Zuständige Stelle Musterstadt',
+    empfaengerStrasse: 'Am Markt 2', empfaengerOrt: '12345 Musterstadt' };
+}
+
 export function sampleLetter(config: GeneratorConfig): SampleLetter {
-  const values: Record<string, string> = { ...FRAME };
+  const values: Record<string, string> = { ...recipientFor(config) };
 
   for (const f of config.fields) {
     if (f.type === 'select') {
@@ -60,9 +67,9 @@ export function sampleLetter(config: GeneratorConfig): SampleLetter {
   return {
     sender: [FRAME.absenderName, FRAME.absenderStrasse, FRAME.absenderOrt],
     recipient: [
-      FRAME.empfaengerName,
-      FRAME.empfaengerStrasse,
-      FRAME.empfaengerOrt,
+      values.empfaengerName,
+      values.empfaengerStrasse,
+      values.empfaengerOrt,
     ],
     ortDatum: FRAME.ortDatum,
     subject: renderTemplate(config.subjectTemplate, values, optionalEmpty),

@@ -23,6 +23,50 @@ interface Props {
 }
 
 const { config } = Astro.props;
+const preparation: Record<string,string> = {
+  "einspruch-bussgeldbescheid": "Datum der Zustellung und Aktenzeichen aus dem Bußgeldbescheid übernehmen. Die Rechtsbehelfsbelehrung auf zulässige Wege prüfen.",
+  "mietminderung-anzeigen": "Beginn und Ausmaß des Mangels mit einem datierten Protokoll festhalten. Frühere Meldungen bereithalten.",
+  "kaution-zurueckfordern": "Übergabeprotokoll, Kautionszahlung und bereits abgerechnete Beträge gegenüberstellen.",
+  "widerspruch-nebenkostenabrechnung": "Jede beanstandete Position mit Abrechnungszeitraum, Verteilerschlüssel und Betrag benennen.",
+  "widerspruch-inkasso-forderung": "Gläubiger, ursprüngliche Rechnung und Inkassokosten getrennt erfassen. Unklare Posten kennzeichnen.",
+  "elternzeit-antrag": "Start und Ende mit dem Geburtsdatum und bereits angemeldeten Zeiträumen abgleichen.",
+  "untermieterlaubnis-anfragen": "Betroffenen Teil der Wohnung und geplante Nutzungsdauer beschreiben. Persönliche Angaben auf das Erforderliche beschränken.",
+  "maengelruege-handwerker": "Auftragsnummer, vereinbarte Leistung und Abweichung nebeneinander notieren. Fotos mit Datum zuordnen.",
+  "fluggastrechte-entschaedigung": "Flugnummer, Buchung und tatsächliche Ankunftszeit sichern. Belege für zusätzliche Ausgaben getrennt aufheben.",
+  "kuendigung-fitnessstudio": "Mitgliedsnummer und Vertragslaufzeit prüfen. Rückgabe von Chip oder Karte dokumentieren.",
+  "kuendigung-mietvertrag": "Mietparteien und genaue Wohnungsbezeichnung aus dem Vertrag übernehmen. Unterschriften und Übergabetermin klären.",
+  "haustierhaltung-erlaubnis": "Tierart, Anzahl und Haltung beschreiben. Die einschlägige Klausel im Mietvertrag bereithalten.",
+  "laermbelaestigung-beschwerde": "Lärm mit Datum, Beginn, Ende und Art beschreiben. Beobachtungen von Vermutungen trennen.",
+  "nachmieter-vorschlagen": "Gewünschten Auszugstermin angeben. Daten möglicher Nachfolger nur mit deren Einverständnis weitergeben.",
+  "kuendigung-arbeitsvertrag": "Arbeitgeber laut Vertrag, Kündigungstermin und Unterschrift prüfen. Rückgabe von Arbeitsmitteln einplanen.",
+  "arbeitszeugnis-anfordern": "Tätigkeiten, Verantwortungsbereiche und Beschäftigungszeitraum in einer kurzen Liste sammeln.",
+  "teilzeit-antrag": "Gewünschte Wochenstunden, Verteilung auf Arbeitstage und Beginn konkret angeben.",
+  "urlaubsabgeltung-fordern": "Resturlaub nach Kalenderjahr auflisten und mit der letzten Abrechnung abgleichen.",
+  "widerruf-online-kauf": "Bestellnummer, Lieferdatum und betroffene Artikel abgleichen. Nach dem Versand den Rücksendebeleg sichern.",
+  "reklamation-kaufvertrag": "Mangel, Zeitpunkt und gewünschte Lösung beschreiben. Rechnung oder anderen Kaufnachweis bereithalten.",
+  "kuendigung-handyvertrag": "Rufnummer und Kundennummer zuordnen. Rufnummernmitnahme bei Bedarf separat klären.",
+  "kuendigung-kfz-versicherung": "Kennzeichen, Versicherungsnummer und Beginn des Folgevertrags abgleichen.",
+  "widerspruch-bescheid": "Datum und Geschäftszeichen des Bescheids ablesen. Prüfen, welcher Rechtsbehelf in der Belehrung steht.",
+  "kuendigung-hausratversicherung": "Versicherten Hausrat und Versicherungsort prüfen. Einen Umzug oder eine Vertragsänderung gesondert benennen.",
+  "kuendigung-haftpflichtversicherung": "Versicherungsschein und versicherte Personen abgleichen. Zusatzbausteine im Vertrag prüfen.",
+  "widerspruch-beitragserhoehung-pkv": "Beitrag vor und nach der Anpassung sowie Datum der Mitteilung festhalten. Betroffene Tarife einzeln nennen.",
+  "kuendigung-girokonto": "Offene Lastschriften, Kartenzahlungen und Daueraufträge kontrollieren. Konto für Restguthaben prüfen.",
+  "p-konto-umwandlung": "Kontoverbindung und zuständige Bank prüfen. Die schriftliche Bestätigung der Umstellung aufbewahren.",
+  "rundfunkbeitrag-befreiung": "Nachweiszeitraum mit dem beantragten Zeitraum abgleichen. Beitragsnummer übernehmen.",
+  "akteneinsicht-behoerde": "Stelle, Geschäftszeichen und gesuchte Unterlagen nennen. Beschreiben, weshalb Sie diese für Ihr Verfahren benötigen.",
+  "kuendigung-streaming-abo": "Prüfen, wer abrechnet, etwa der Streamingdienst oder ein App-Store. Die letzte Abbuchung zuordnen.",
+  "datenauskunft-dsgvo": "Das betroffene Kundenkonto eindeutig bezeichnen. Keine Passwörter oder Zugangscodes eintragen.",
+  "kuendigung-stromvertrag": "Zählernummer, Lieferstelle und Vertragskonto abgleichen. Den Zählerstand zur Übergabe dokumentieren.",
+  "schufa-eintrag-loeschung": "Den betroffenen Eintrag in der Datenkopie markieren. Belege für die beanstandete Angabe zuordnen.",
+  "ueberstunden-auszahlung": "Arbeitszeiten pro Tag mit Pausen, Sollstunden und bereits ausgeglichenen Stunden gegenüberstellen."
+};
+const documents: Record<string,string> = {
+          behoerden: 'Aktenzeichen, zuständige Stelle und erforderliche Belege mit dem Schreiben der Behörde abgeglichen',
+          mietrecht: 'Anschrift des Mietobjekts und gegebenenfalls Fotos oder Übergabeprotokoll geprüft',
+          arbeit: 'Arbeitsvertrag und relevante Abrechnungen oder Zeitnachweise abgeglichen',
+          vertraege: 'Vertragsbestätigung, Bestellnummer und gegebenenfalls Rechnung geprüft',
+          versicherung: 'Vertragsnummer und letzte Mitteilung des Anbieters geprüft',
+        };
 const relatedGuides = guidesForGenerator(config.slug);
 const related = relatedFor(config);
 const lastReviewed = new Date(config.lastReviewed).toLocaleDateString('de-DE', {
@@ -61,7 +105,7 @@ const faqJsonLd = {
 
     <div class="mt-4 flex items-start gap-3">
       <Icon name={iconFor(config)} class="mt-1 h-7 w-7 shrink-0 text-(--accent)" />
-      <h1 class="max-w-[22ch] text-3xl font-semibold">{config.h1}</h1>
+      <h1 class="min-w-0 wrap-anywhere hyphens-auto max-w-[22ch] text-3xl font-semibold">{config.h1}</h1>
     </div>
     <p class="mt-3 max-w-[62ch] text-ink-soft">{config.intro}</p>
 
@@ -91,6 +135,26 @@ const faqJsonLd = {
   </div>
 
   <ExampleLetter config={config} />
+
+  <section class="sheet mt-6 space-y-4 p-6 print:hidden">
+    <h2 class="text-xl font-semibold">Vor dem Versand</h2>
+    <p>{preparation[config.slug]}</p>
+    <details>
+      <summary class="cursor-pointer font-semibold">Angaben und Unterlagen abgleichen</summary>
+      <ul class="mt-3 space-y-2">
+        {config.fields.filter(f => f.required).map(f => (
+          <li><label><input type="checkbox" /> {f.label} geprüft</label></li>
+        ))}
+        <li><label><input type="checkbox" /> {documents[config.category] ?? 'Zugehörige Dokumente geprüft'}</label></li>
+        <li><label><input type="checkbox" /> Nur nötige Anlagen beigefügt und unbeteiligte Personen geschützt</label></li>
+      </ul>
+    </details>
+    <p>Prüfen Sie Form und Frist für genau dieses Schreiben. Kontrollieren Sie in der Druckvorschau Seitenumbrüche, Anschrift und Platz für eine Unterschrift. Speichern Sie die endgültige Fassung als PDF.</p>
+    <h3 class="font-semibold">Was passiert nach dem Versand?</h3>
+    <p>Bewahren Sie eine Kopie mit Anlagen und Versand- oder Zugangsnachweis auf. Notieren Sie sich einen Termin zum Nachfragen. Prüfen Sie eingehende Antworten auf neue Fristen.</p>
+    {config.slug === 'akteneinsicht-behoerde' && <p>Bei teilweiser Einsicht vergleichen Sie die erhaltenen Unterlagen mit Ihrem Antrag. Fragen Sie nach fehlenden Teilen und dem Grund der Einschränkung. Behalten Sie die Frist auf Ihrem Bescheid unabhängig vom Antrag im Blick.</p>}
+    <p class="text-sm">Fachlicher Stand: {lastReviewed}. <a class="underline" href="/kontakt/">Fehler mit Fundstelle melden</a> – bitte ohne persönliche Daten oder Originalunterlagen.</p>
+  </section>
 
   <section class="sheet mt-6 max-w-none space-y-8 px-6 py-8 sm:px-9 sm:py-10">
     {

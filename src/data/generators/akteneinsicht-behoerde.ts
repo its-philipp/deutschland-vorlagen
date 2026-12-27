@@ -36,7 +36,7 @@ const config: GeneratorConfig = {
         {
           value: '§ 29 Abs. 1 VwVfG',
           label:
-            'Allgemeines Verwaltungsverfahren – Stadt, Amt, Bauaufsicht, Ordnungsamt (§ 29 VwVfG)',
+            'Bundesbehörde im allgemeinen Verwaltungsverfahren (§ 29 VwVfG)',
         },
         {
           value: '§ 25 Abs. 1 SGB X',
@@ -50,8 +50,8 @@ const config: GeneratorConfig = {
       label: 'Aktenzeichen / Geschäftszeichen',
       type: 'text',
       required: true,
-      hint: 'Steht auf jedem Schreiben der Behörde, meist oben rechts.',
-      example: 'BA-2026/4471-3',
+      hint: 'Übernehmen Sie die Kennung vom letzten Schreiben. Bei Unklarheit fragen Sie die zuständige Stelle.',
+      example: 'PF-2026/4471-3',
     },
     {
       id: 'verfahren',
@@ -59,7 +59,7 @@ const config: GeneratorConfig = {
       type: 'text',
       required: true,
       hint: 'Kurze Bezeichnung des Verwaltungsverfahrens, in dem Sie Beteiligte oder Beteiligter sind.',
-      example: 'Bauantrag für das Grundstück Lindenweg 8',
+      example: 'Antrag auf Projektförderung beim Bundesamt',
     },
     {
       id: 'interesse',
@@ -75,7 +75,7 @@ const config: GeneratorConfig = {
       label: 'Gewünschte Form der Einsicht',
       type: 'select',
       required: true,
-      hint: 'Wählen Sie, wie Sie die Akte einsehen möchten.',
+      hint: 'Klären Sie vorab, ob Kopien, Versand oder eine Einsicht vor Ort Kosten verursachen.',
       options: [
         {
           value:
@@ -123,7 +123,7 @@ Mit freundlichen Grüßen
     {
       ref: '§ 25 SGB X',
       url: 'https://www.gesetze-im-internet.de/sgb_10/__25.html',
-      note: 'Für Sozialverfahren – Jobcenter, Rentenversicherung, Kranken- und Pflegekasse – tritt § 25 SGB X an die Stelle des § 29 VwVfG; Absatz 1 ist wortgleich. Enthält die Akte Angaben über gesundheitliche Verhältnisse, kann die Behörde den Inhalt stattdessen durch einen Arzt vermitteln lassen (Abs. 2), ohne dass der Anspruch aus Absatz 1 dadurch beschränkt wird. Die Einsicht erfolgt bei der aktenführenden Behörde (Abs. 4); Beteiligte dürfen Abschriften selbst fertigen oder Ablichtungen erhalten (Abs. 5).',
+      note: 'Für Sozialverfahren – Jobcenter, Rentenversicherung, Kranken- und Pflegekasse – tritt § 25 SGB X an die Stelle des § 29 VwVfG; Die ersten beiden Sätze stimmen überein. § 29 Abs. 1 Satz 3 VwVfG enthält zusätzlich eine Vertretungsregel. Enthält die Akte Angaben über gesundheitliche Verhältnisse, kann die Behörde den Inhalt stattdessen durch einen Arzt vermitteln lassen (Abs. 2), ohne dass der Anspruch aus Absatz 1 dadurch beschränkt wird. Die Einsicht erfolgt bei der aktenführenden Behörde (Abs. 4); Beteiligte dürfen Abschriften selbst fertigen oder Ablichtungen erhalten (Abs. 5).',
     },
   ],
   explainer: {
@@ -135,7 +135,7 @@ Mit freundlichen Grüßen
     deadline:
       'Für den Antrag selbst gibt es keine Frist. Wichtig ist der Zusammenhang mit anderen Fristen: Läuft parallel eine Widerspruchs- oder Klagefrist, wird sie durch den Antrag auf Akteneinsicht nicht angehalten. Legen Sie in diesem Fall fristwahrend Widerspruch ein – zunächst auch ohne Begründung – und reichen Sie die Begründung nach der Einsichtnahme nach.',
     legal:
-      'Rechtsgrundlage ist § 29 VwVfG – im Sozialverfahren der wortgleiche § 25 Abs. 1 SGB X, den der Generator über das erste Auswahlfeld einsetzt. Der Anspruch steht Beteiligten des Verwaltungsverfahrens zu und reicht so weit, wie die Aktenkenntnis zur Geltendmachung oder Verteidigung ihrer rechtlichen Interessen erforderlich ist. Ausgenommen sind bis zum Abschluss des Verfahrens Entscheidungsentwürfe und unmittelbare Vorarbeiten; weitere Verweigerungsgründe nennt Abs. 2. Achtung: § 29 VwVfG gilt für das allgemeine Verwaltungsverfahren. Für Städte, Gemeinden und Landesbehörden gilt genau genommen das Verwaltungsverfahrensgesetz des jeweiligen Landes (§ 1 Abs. 3 VwVfG); es enthält eine entsprechende Regel oder verweist auf das Bundesgesetz. In Steuerverfahren gilt statt beider die Abgabenordnung; dafür ist dieses Muster nicht gedacht.',
+      'Rechtsgrundlage ist § 29 VwVfG – im Sozialverfahren § 25 Abs. 1 SGB X, den der Generator über das erste Auswahlfeld einsetzt. Der Anspruch steht Beteiligten des Verwaltungsverfahrens zu und reicht so weit, wie die Aktenkenntnis zur Geltendmachung oder Verteidigung ihrer rechtlichen Interessen erforderlich ist. Ausgenommen sind bis zum Abschluss des Verfahrens Entscheidungsentwürfe und unmittelbare Vorarbeiten; weitere Verweigerungsgründe nennt Abs. 2. Achtung: § 29 VwVfG gilt für das allgemeine Verwaltungsverfahren. Für Städte, Gemeinden und Landesbehörden gilt genau genommen das Verwaltungsverfahrensgesetz des jeweiligen Landes (§ 1 Abs. 3 VwVfG); es enthält eine entsprechende Regel oder verweist auf das Bundesgesetz. In Steuerverfahren gilt statt beider die Abgabenordnung; dafür ist dieses Muster nicht gedacht.',
   },
   faq: [
     {
@@ -156,7 +156,7 @@ Mit freundlichen Grüßen
     },
     {
       q: 'Gilt das auch beim Jobcenter, der Rentenversicherung oder der Krankenkasse?',
-      a: 'Ja, nur beruht der Anspruch dort auf einer anderen Vorschrift: In Sozialverfahren gilt § 25 SGB X, nicht § 29 VwVfG. Der Wortlaut des Absatzes 1 ist derselbe. Wählen Sie im ersten Feld „Sozialverfahren“ – dann nennen Betreff und Schreiben automatisch § 25 Abs. 1 SGB X.',
+      a: 'Ja, nur beruht der Anspruch dort auf einer anderen Vorschrift: In Sozialverfahren gilt § 25 SGB X, nicht § 29 VwVfG. Die ersten beiden Sätze stimmen überein. Wählen Sie im ersten Feld „Sozialverfahren“ – dann nennen Betreff und Schreiben automatisch § 25 Abs. 1 SGB X.',
     },
     {
       q: 'In meiner Akte stehen ärztliche Gutachten. Bekomme ich die zu sehen?',

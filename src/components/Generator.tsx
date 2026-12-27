@@ -1,3 +1,4 @@
+import { recipientFor } from '../lib/sample-letter';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { GeneratorConfig, GeneratorField } from '../lib/generator-config';
 import { renderTemplate } from '../lib/generator-config';
@@ -273,6 +274,20 @@ export default function Generator({ config }: Props) {
     setEditing(false);
   };
 
+  const recipient = recipientFor(config, values.norm === '§ 25 Abs. 1 SGB X');
+  const recipientFields = RECIPIENT_FIELDS.map(f => ({ ...f, example: recipient[f.id as keyof typeof recipient] }));
+  const missing = [...SENDER_FIELDS, ...recipientFields, DATE_FIELD, ...config.fields]
+    .filter(f => f.required && !values[f.id]?.trim());
+  const [deadline, setDeadline] = useState('');
+  const [checkPrint, setCheckPrint] = useState(false);
+  const [caseType, setCaseType] = useState('');
+  const cases: Record<string, string> = {
+    Jobcenter: 'Berechnung der Unterkunftskosten',
+    Rentenversicherung: 'Feststellung von Versicherungszeiten',
+    Krankenkasse: 'Antrag auf Kostenübernahme',
+    Bundesbehörde: 'Antrag auf Projektförderung',
+  };
+
   const senderLine = ['absenderName', 'absenderStrasse', 'absenderOrt']
     .map((id) => values[id]?.trim() || '…')
     .join(' · ');
@@ -319,6 +334,25 @@ export default function Generator({ config }: Props) {
           </span>
         </p>
 
+        {config.slug === 'akteneinsicht-behoerde' && (
+          <div class="space-y-2 border-l-4 border-stamp pl-4">
+            <label class="block font-semibold">Welche Stelle führt Ihre Akte?
+              <select class="mt-2 block w-full rounded border p-2" value={caseType}
+                onChange={e => setCaseType(e.currentTarget.value)}>
+                <option value="">Bitte auswählen</option>
+                {Object.keys(cases).map(k => <option key={k}>{k}</option>)}
+                <option>Fahrerlaubnisbehörde oder Kommune</option>
+                <option>Polizei, Gericht oder Finanzamt</option>
+              </select>
+            </label>
+            {caseType && (cases[caseType] ? <>
+              <p>Beispiel für {caseType} – {cases[caseType]}. Prüfen Sie, ob Sie am Verfahren beteiligt sind und welche Unterlagen Sie dafür benötigen.</p>
+              <button type="button" class="underline" disabled={!!edited} onClick={() => setValue('norm',
+                caseType === 'Bundesbehörde' ? '§ 29 Abs. 1 VwVfG' : '§ 25 Abs. 1 SGB X')}>Vorschrift für {caseType === 'Bundesbehörde' ? 'Bundesverfahren' : 'Sozialverfahren'} übernehmen</button>
+              {edited && <p>Übernehmen Sie Änderungen im bereits bearbeiteten Brief von Hand.</p>}
+            </> : <p role="status">{caseType.startsWith('Fahrer') ? 'Prüfen Sie das Landesrecht und fragen Sie nach dem Verfahren zur Einsicht in Ihre eigene Akte. Die Bundesvorschrift im Formular passt nicht automatisch.' : 'Dieses Muster deckt Straf-, Gerichts- und Steuerverfahren nicht ab. Fragen Sie die aktenführende Stelle nach dem passenden Antrag.'}</p>)}
+          </div>
+        )}
         <fieldset class="space-y-3">
           <legend class="mb-1 text-[0.7rem] font-semibold tracking-[0.08em] text-ink-mute uppercase">
             Absender
@@ -332,7 +366,7 @@ export default function Generator({ config }: Props) {
           <legend class="mb-1 text-[0.7rem] font-semibold tracking-[0.08em] text-ink-mute uppercase">
             Empfänger
           </legend>
-          {RECIPIENT_FIELDS.map((f) => (
+          {recipientFields.map((f) => (
             <FieldInput key={f.id} field={f} value={values[f.id] ?? ''} onInput={setValue} />
           ))}
         </fieldset>
@@ -347,11 +381,27 @@ export default function Generator({ config }: Props) {
           ))}
         </fieldset>
 
+        <details class="space-y-2">
+          <summary class="cursor-pointer">Verbleibende Kalendertage berechnen</summary>
+          <label class="block">Bereits ermitteltes Fristende
+            <input type="date" class="block rounded border p-2" value={deadline} onInput={e => setDeadline(e.currentTarget.value)} />
+          </label>
+          {deadline && <p role="status">{(() => {
+            const now = new Date();
+            const days = (Date.parse(deadline) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000;
+            return days === 0 ? 'Heute ist der eingetragene Termin.' : days < 0 ? 'Der Termin liegt in der Vergangenheit.' : 'Kalendertage bis zum Termin: '+days;
+          })()}</p>}
+          <p>Nur eine Zählhilfe. Sie berücksichtigt weder Postlaufzeit noch Feiertage und ändert den Brief nicht.</p>
+        </details>
+        {checkPrint && missing.length > 0 && <div role="alert" class="space-y-2">
+          <p>Vor dem Versand noch ergänzen: {missing.map(f => f.label).join(', ')}.</p>
+          <button type="button" class="underline" onClick={() => window.print()}>Als Entwurf drucken</button>
+        </div>}
         <div class="flex flex-wrap gap-3">
           <button
             type="button"
             class="inline-flex items-center gap-2 rounded-sheet bg-stamp px-4 py-2.5 text-sm font-semibold text-paper hover:bg-stamp-deep"
-            onClick={() => window.print()}
+            onClick={() => missing.length ? setCheckPrint(true) : window.print()}
           >
             <svg class="h-4 w-4" aria-hidden="true">
               <use href="#i-print"></use>
@@ -409,7 +459,7 @@ export default function Generator({ config }: Props) {
 
         <div
           id="print-letter"
-          class="rounded-sheet bg-paper p-8 font-letter text-[15px] leading-relaxed shadow-sheet"
+          class="min-w-0 wrap-anywhere rounded-sheet bg-paper p-4 sm:p-8 font-letter text-[15px] leading-relaxed shadow-sheet"
         >
           <p class="text-xs text-ink-soft underline decoration-rule underline-offset-4">
             {senderLine}
