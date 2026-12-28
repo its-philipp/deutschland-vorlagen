@@ -79,7 +79,7 @@ const config: GeneratorConfig = {
       options: [
         {
           value:
-            'Ich bitte um Übersendung von Kopien beziehungsweise Scans der vollständigen Verfahrensakte',
+            'Ich bitte um Übersendung von Kopien oder Scans der angefragten Unterlagen',
           label: 'Kopien / Scans zusenden',
         },
         {
@@ -88,6 +88,44 @@ const config: GeneratorConfig = {
           label: 'Einsicht vor Ort',
         },
       ],
+    },
+  ],
+  followUps: [
+    {
+      label: 'An eine ausstehende Antwort erinnern',
+      prompt: 'Wann und wie haben Sie den Antrag gestellt?',
+      subjectTemplate: 'Erinnerung an meinen Antrag auf Akteneinsicht – {{aktenzeichen}}',
+      bodyTemplate: `Sehr geehrte Damen und Herren,
+
+in meinem Verfahren ({{verfahren}}) habe ich Akteneinsicht nach {{norm}} beantragt. {{bezug}}
+
+Bitte bestätigen Sie mir den Eingang und teilen Sie mir mit, wann die Einsicht möglich ist. Ich benötige die Unterlagen aus folgendem Grund.
+
+{{interesse}}
+
+{{art}}. Bitte informieren Sie mich vorab über etwaige Kosten.
+
+Mit freundlichen Grüßen
+
+{{absenderName}}`,
+    },
+    {
+      label: 'Fehlende Unterlagen nachfordern',
+      prompt: 'Was haben Sie wann erhalten und welche konkreten Unterlagen fehlen?',
+      subjectTemplate: 'Ergänzende Akteneinsicht – {{aktenzeichen}}',
+      bodyTemplate: `Sehr geehrte Damen und Herren,
+
+vielen Dank für die bisherige Einsicht im Verfahren {{verfahren}}. {{bezug}}
+
+Ich beantrage nach {{norm}} ergänzende Einsicht in die genannten Unterlagen, soweit sie zur Verfahrensakte gehören. Dafür ist folgender Punkt entscheidend.
+
+{{interesse}}
+
+{{art}}. Falls Unterlagen fehlen oder von der Einsicht ausgenommen sind, bitte ich um eine Erläuterung. Bitte teilen Sie mir vorab mögliche Kosten mit.
+
+Mit freundlichen Grüßen
+
+{{absenderName}}`,
     },
   ],
   subjectTemplate:
@@ -104,7 +142,7 @@ Die Kenntnis des Akteninhalts ist zur Geltendmachung beziehungsweise Verteidigun
 
 Sollten Sie die Einsicht ganz oder teilweise verweigern, bitte ich um eine schriftliche Begründung unter Angabe der Aktenteile, die von der Einsicht ausgenommen werden, sowie der jeweils tragenden Gründe.
 
-Für Ihre Rückmeldung setze ich mir eine Frist bis zum Ablauf von vier Wochen nach Zugang dieses Schreibens.
+Bitte informieren Sie mich vorab über mögliche Kosten.
 
 Mit freundlichen Grüßen
 
@@ -131,11 +169,11 @@ Mit freundlichen Grüßen
     deadlineHeading: 'Wann müssen Sie den Antrag stellen?',
     legalHeading: 'Wer Akteneinsicht verlangen darf',
     when:
-      'Dieses Schreiben nutzen Sie, wenn Sie in einem laufenden oder abgeschlossenen Verwaltungsverfahren nachvollziehen wollen, worauf die Behörde ihre Entscheidung stützt – typischerweise vor einem Widerspruch oder einer Klage. Voraussetzung ist, dass Sie an dem Verfahren beteiligt sind; ein allgemeines Interesse genügt nicht.',
+      'Dieses Schreiben nutzen Sie, wenn Sie in einem laufenden Verwaltungsverfahren nachvollziehen wollen, worauf die Behörde ihre Entscheidung stützt – typischerweise vor einem Widerspruch oder einer Klage. Voraussetzung ist, dass Sie an dem Verfahren beteiligt sind; ein allgemeines Interesse genügt nicht.',
     deadline:
-      'Für den Antrag selbst gibt es keine Frist. Wichtig ist der Zusammenhang mit anderen Fristen: Läuft parallel eine Widerspruchs- oder Klagefrist, wird sie durch den Antrag auf Akteneinsicht nicht angehalten. Legen Sie in diesem Fall fristwahrend Widerspruch ein – zunächst auch ohne Begründung – und reichen Sie die Begründung nach der Einsichtnahme nach.',
+      'Beantragen Sie Einsicht möglichst früh. Der Antrag hält eine laufende Widerspruchs- oder Klagefrist nicht an. Prüfen Sie die Rechtsbehelfsbelehrung und wahren Sie Form und Frist unabhängig von der Antwort.',
     legal:
-      'Rechtsgrundlage ist § 29 VwVfG – im Sozialverfahren § 25 Abs. 1 SGB X, den der Generator über das erste Auswahlfeld einsetzt. Der Anspruch steht Beteiligten des Verwaltungsverfahrens zu und reicht so weit, wie die Aktenkenntnis zur Geltendmachung oder Verteidigung ihrer rechtlichen Interessen erforderlich ist. Ausgenommen sind bis zum Abschluss des Verfahrens Entscheidungsentwürfe und unmittelbare Vorarbeiten; weitere Verweigerungsgründe nennt Abs. 2. Achtung: § 29 VwVfG gilt für das allgemeine Verwaltungsverfahren. Für Städte, Gemeinden und Landesbehörden gilt genau genommen das Verwaltungsverfahrensgesetz des jeweiligen Landes (§ 1 Abs. 3 VwVfG); es enthält eine entsprechende Regel oder verweist auf das Bundesgesetz. In Steuerverfahren gilt statt beider die Abgabenordnung; dafür ist dieses Muster nicht gedacht.',
+      'Rechtsgrundlage ist § 29 VwVfG – im Sozialverfahren § 25 Abs. 1 SGB X, den Sie im Feld zur Verfahrensart auswählen. Der Anspruch steht Beteiligten des Verwaltungsverfahrens zu und reicht so weit, wie die Aktenkenntnis zur Geltendmachung oder Verteidigung ihrer rechtlichen Interessen erforderlich ist. Ausgenommen sind bis zum Abschluss des Verfahrens Entscheidungsentwürfe und unmittelbare Vorarbeiten; weitere Verweigerungsgründe nennt Abs. 2. Achtung: § 29 VwVfG gilt für das allgemeine Verwaltungsverfahren. Für Städte, Gemeinden und Landesbehörden gilt genau genommen das Verwaltungsverfahrensgesetz des jeweiligen Landes (§ 1 Abs. 3 VwVfG); es enthält eine entsprechende Regel oder verweist auf das Bundesgesetz. In Steuerverfahren gilt statt beider die Abgabenordnung; dafür ist dieses Muster nicht gedacht.',
   },
   faq: [
     {

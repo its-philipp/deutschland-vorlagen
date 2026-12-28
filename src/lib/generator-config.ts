@@ -50,6 +50,12 @@ export interface FaqItem {
 }
 
 export interface GeneratorConfig {
+  followUps?: {
+    label: string;
+    subjectTemplate: string;
+    bodyTemplate: string;
+    prompt: string;
+  }[];
   /** URL slug within the category: /[category]/[slug]/ */
   slug: string;
   /** Category slug, e.g. "mietrecht", "vertraege". Also the category hub URL. */

@@ -187,7 +187,19 @@ function FieldInput({
   );
 }
 
-export default function Generator({ config }: Props) {
+export default function Generator({ config: original }: Props) {
+  const [priorText, setPriorText] = useState<Record<string, string>>({});
+  const [variant, setVariant] = useState('');
+  const followUp = variant ? original.followUps?.[Number(variant)] : undefined;
+  const config = useMemo<GeneratorConfig>(() => {
+    if (!followUp) return original;
+    return {
+      ...original,
+      subjectTemplate: followUp.subjectTemplate,
+      bodyTemplate: followUp.bodyTemplate,
+      fields: [...original.fields, { id: 'bezug', label: followUp.prompt, type: 'textarea', required: true }],
+    };
+  }, [original, followUp]);
   const [values, setValues] = useState<Record<string, string>>(() => ({
     ortDatum: todayGerman(),
   }));
@@ -285,9 +297,17 @@ export default function Generator({ config }: Props) {
     Jobcenter: 'Berechnung der Unterkunftskosten',
     Rentenversicherung: 'Feststellung von Versicherungszeiten',
     Krankenkasse: 'Antrag auf Kostenübernahme',
+    Pflegekasse: 'Feststellung des Pflegegrads',
     Bundesbehörde: 'Antrag auf Projektförderung',
   };
 
+  const reasons: Record<string, string> = {
+    Rentenversicherung: 'In meinem Versicherungsverlauf fehlt eine Beschäftigungszeit. Ich möchte die gemeldeten Zeiten mit meinen Lohnabrechnungen vergleichen und prüfen, welche Nachweise zur Klärung fehlen.',
+    Jobcenter: 'Die berücksichtigte Miete weicht von meiner Mietbescheinigung ab. Ich benötige den Berechnungsbogen, um die angesetzte Grundmiete und die Nebenkosten zu vergleichen.',
+    Krankenkasse: 'Um die Ablehnung des beantragten Hilfsmittels zu prüfen, benötige ich die zugrunde gelegte Stellungnahme und möchte sie mit der ärztlichen Verordnung vergleichen.',
+    Pflegekasse: 'Ich möchte die im Gutachten bewertete Selbstversorgung mit dem dokumentierten Hilfebedarf beim Ankleiden vergleichen und die Einstufung nachvollziehen.',
+    Bundesbehörde: 'Ich möchte prüfen, welche Kostenpositionen meines Finanzierungsplans bei der Bewilligung gestrichen wurden und wie die Kürzung berechnet wurde.',
+  };
   const senderLine = ['absenderName', 'absenderStrasse', 'absenderOrt']
     .map((id) => values[id]?.trim() || '…')
     .join(' · ');
@@ -336,6 +356,19 @@ export default function Generator({ config }: Props) {
 
         {config.slug === 'akteneinsicht-behoerde' && (
           <div class="space-y-2 border-l-4 border-stamp pl-4">
+            <label class="block font-semibold">Welches Schreiben brauchen Sie?
+              <select class="mt-2 block w-full min-w-0 rounded border p-2" value={variant} disabled={editing || !!edited}
+                onChange={e => {
+                  setPriorText({ ...priorText, [variant]: values.bezug ?? '' });
+                  setVariant(e.currentTarget.value);
+                  setValue('bezug', priorText[e.currentTarget.value] ?? '');
+                  setCheckPrint(false);
+                }}>
+                <option value="">Akteneinsicht beantragen</option>
+                {original.followUps?.map((item, index) => <option key={index} value={index}>{item.label}</option>)}
+              </select>
+            </label>
+            <p class="text-sm">Ihre Angaben zum bisherigen Schriftverkehr bleiben beim Wechsel je Schreiben erhalten. Prüfen Sie Rechtsbehelfsfristen unabhängig von der Antwort.</p>
             <label class="block font-semibold">Welche Stelle führt Ihre Akte?
               <select class="mt-2 block w-full rounded border p-2" value={caseType}
                 onChange={e => setCaseType(e.currentTarget.value)}>
@@ -347,8 +380,15 @@ export default function Generator({ config }: Props) {
             </label>
             {caseType && (cases[caseType] ? <>
               <p>Beispiel für {caseType} – {cases[caseType]}. Prüfen Sie, ob Sie am Verfahren beteiligt sind und welche Unterlagen Sie dafür benötigen.</p>
-              <button type="button" class="underline" disabled={!!edited} onClick={() => setValue('norm',
+              <button type="button" class="underline" disabled={editing || !!edited} onClick={() => setValue('norm',
                 caseType === 'Bundesbehörde' ? '§ 29 Abs. 1 VwVfG' : '§ 25 Abs. 1 SGB X')}>Vorschrift für {caseType === 'Bundesbehörde' ? 'Bundesverfahren' : 'Sozialverfahren'} übernehmen</button>
+              <p>{reasons[caseType]}</p>
+              <button type="button" class="block underline" disabled={editing || !!edited || !!values.interesse?.trim() || !!values.verfahren?.trim()}
+                onClick={() => setValues(prev => ({ ...prev, verfahren: cases[caseType], interesse: reasons[caseType],
+                  norm: caseType === 'Bundesbehörde' ? '§ 29 Abs. 1 VwVfG' : '§ 25 Abs. 1 SGB X' }))}>
+                Beispiel und Vorschrift in leere Felder übernehmen
+              </button>
+              <p class="text-sm">Passen Sie Verfahren und Begründung an Ihren Fall an. Für ein anderes Beispiel leeren Sie beide Felder.</p>
               {edited && <p>Übernehmen Sie Änderungen im bereits bearbeiteten Brief von Hand.</p>}
             </> : <p role="status">{caseType.startsWith('Fahrer') ? 'Prüfen Sie das Landesrecht und fragen Sie nach dem Verfahren zur Einsicht in Ihre eigene Akte. Die Bundesvorschrift im Formular passt nicht automatisch.' : 'Dieses Muster deckt Straf-, Gerichts- und Steuerverfahren nicht ab. Fragen Sie die aktenführende Stelle nach dem passenden Antrag.'}</p>)}
           </div>

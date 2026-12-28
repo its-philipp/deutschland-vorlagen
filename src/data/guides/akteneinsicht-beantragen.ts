@@ -17,11 +17,19 @@ const guide: GuideConfig = {
   h1: 'Akteneinsicht bei einer Behörde: Wann Sie ein Recht darauf haben',
   metaTitle: 'Akteneinsicht beantragen: Recht und Ablauf {jahr}',
   metaDescription:
-    'Wer Beteiligter ist, darf die Akte sehen – bei der Stadt nach § 29 VwVfG, bei der Rentenversicherung nach § 25 SGB X. Was gilt und was Grenzen hat.',
+    'Akteneinsicht bei Rentenversicherung, Jobcenter und Pflegekasse beantragen. Beispiele für die Begründung und für fehlende Unterlagen.',
   icon: 'folder',
   intro:
     'Wer gegen einen Bescheid vorgehen will, kämpft meist gegen eine Begründung, die er nur zur Hälfte kennt. Die Akte enthält die andere Hälfte: das Gutachten, den Vermerk, die Berechnung. Das Recht, sie einzusehen, ist kein Entgegenkommen der Behörde, sondern ein Anspruch — und er ist an eine Bedingung geknüpft, die viele Anträge übersehen.',
   sections: [
+    {
+      heading: 'Drei Fälle aus der Praxis als Muster',
+      paragraphs: [
+        '<strong>Rentenversicherung.</strong> Von April bis September 2021 fehlt im Versicherungsverlauf eine Beschäftigung. Legen Sie die Lohnabrechnungen daneben. Bitten Sie um Einsicht in die vorliegenden Arbeitgebermeldungen für genau diesen Zeitraum. Fehlt auch dort eine Meldung, fragen Sie nach den benötigten Ersatznachweisen.',
+        '<strong>Jobcenter.</strong> Im Berechnungsbogen stehen 610 Euro für Unterkunft, im Mietvertrag 680 Euro. Prüfen Sie zuerst, ob Heizkosten getrennt erscheinen. Fragen Sie dann nach den Unterlagen zur berücksichtigten Miete und benennen Sie Monat, Mietänderung und die Differenz von 70 Euro.',
+        '<strong>Pflegekasse.</strong> Sie erhalten das Anschreiben, doch das dort erwähnte Gutachten fehlt. Wählen Sie im Generator „Fehlende Unterlagen nachfordern“. Nennen Sie das Datum des Anschreibens und die fehlende Anlage. Beschreiben Sie, welche Bewertung Sie mit Ihren Aufzeichnungen abgleichen möchten. Bei Gesundheitsangaben kann die Behörde eine ärztliche Vermittlung vorsehen.',
+      ],
+    },
     {
       heading: 'Der Anspruch, und wovon er abhängt',
       paragraphs: [
@@ -33,7 +41,7 @@ const guide: GuideConfig = {
     {
       heading: 'Welche Vorschrift für Ihre Behörde gilt',
       paragraphs: [
-        'Der Anspruch besteht überall, aber die Vorschrift lautet je nach Verfahren anders. Ein Schreiben, das die falsche Norm nennt, wird deshalb selten abgelehnt — es liest sich nur so, als hätte der Absender das Verfahren nicht verstanden, und das ist kein guter Auftakt für einen Widerspruch.',
+        'Ordnen Sie zuerst das Verfahren ein. Dieselbe Behörde kann verschiedene Aufgaben erfüllen. Sehen Sie im letzten Schreiben nach, welche Rechtsgrundlage dort genannt ist.',
       ],
       list: [
         {
@@ -70,8 +78,8 @@ const guide: GuideConfig = {
       heading: 'Der Fehler, der Fristen kostet',
       paragraphs: [
         'Der häufigste Ablauf ist dieser: Ein Bescheid kommt, die Begründung überzeugt nicht, und man beantragt zuerst Akteneinsicht, um zu wissen, wogegen man eigentlich argumentiert. Das ist inhaltlich richtig und verfahrensrechtlich gefährlich — denn <strong>der Antrag auf Akteneinsicht hält die Widerspruchsfrist nicht an.</strong> Die Behörde antwortet in vier Wochen, der Monat ist vorbei, und der Bescheid ist bestandskräftig.',
-        'Die Reihenfolge, die beides rettet: erst den Widerspruch einlegen, unbegründet, in einem Satz. Dann die Akteneinsicht beantragen. Dann nach der Einsicht die Begründung nachreichen. Ein Widerspruch muss nicht begründet sein, um die Frist zu wahren — genau dafür ist diese Möglichkeit da.',
-        'Für den Antrag auf Akteneinsicht selbst gibt es dagegen keine Frist. Sie können ihn auch nach Abschluss des Verfahrens stellen, und nach Abschluss fällt die Schranke für Entscheidungsentwürfe sogar weg.',
+        'Lesen Sie die Rechtsbehelfsbelehrung sofort. Prüfen Sie, ob Widerspruch oder Klage vorgesehen ist, wo der Rechtsbehelf eingehen muss und welche Form und Frist gelten. Warten Sie mit der Fristwahrung nicht auf Akteneinsicht.',
+        'Nach Abschluss eines Verfahrens kann eine andere Rechtsgrundlage erforderlich sein. Fragen Sie die zuständige Stelle nach dem Zugang und erläutern Sie, wofür Sie die Unterlagen brauchen.',
       ],
     },
     {
